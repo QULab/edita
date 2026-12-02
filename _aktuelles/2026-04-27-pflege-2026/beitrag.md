@@ -8,6 +8,12 @@ teaser: >
   Unsere Kolleg:innen vom IAT und der Frankfurt University of Applied
   Sciences waren auf der ALTENPFLEGE 2026 unterwegs und haben dort das
   Projekt EditA vorgestellt.
+
+linkedin: https://www.linkedin.com/posts/institut-arbeit-und-technik_unterwegs-auf-der-altenpflege-2026-vergangenen-activity-7454947608067739648-k0aI?utm_source=share&utm_medium=member_desktop&rcm=ACoAAHHZ0xIBSwGKms843K8zPrwdfj8cP6PRSFw
+
+download: Postkarte-–-ohne-Mailingliste.pdf
+# Beschriftung des Buttons (Standard: "Download")
+download_text: EditA Postkarte Herunterladen
 ---
 
 Vergangenen Donnerstag waren unsere Kolleg:innen Laura Schröer und Tobias Theil vom IAT gemeinsam mit Anastasia Grebenkin von der Frankfurt University of Applied Sciences auf der ALTENPFLEGE 2026 unterwegs.

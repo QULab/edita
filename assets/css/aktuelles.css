@@ -52,19 +52,19 @@
 }
 
 
-/* Bild (4:3, wird passend zugeschnitten) */
+/* Bild (4:3 Rahmen, Bild wird vollständig gezeigt, nicht zugeschnitten) */
 .news-image {
     display: block;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: var(--color-bg-light);
+    background: #ffffff;
 }
 
 .news-image img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 
     transition: transform 0.3s ease;
 }

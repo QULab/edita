@@ -16,6 +16,16 @@ image_alt: Kurze Beschreibung, was auf dem Bild zu sehen ist
 
 teaser: >
   Ein bis zwei Sätze, die auf der Übersicht "Aktuelles" erscheinen.
+
+# OPTIONAL: Button "LinkedIn Beitrag" unter dem Text.
+# Zeile entfernen oder mit # auskommentieren, dann erscheint kein Button.
+# linkedin: https://www.linkedin.com/posts/...
+
+# OPTIONAL: Download-Button. Die Datei (z. B. pdf) in den Ordner dieses
+# Beitrags legen und hier den Dateinamen eintragen.
+# download: beispiel.pdf
+# Beschriftung des Buttons (Standard: "Download")
+# download_text: Poster herunterladen
 ---
 
 Hier steht der ganze Text des Beitrags.

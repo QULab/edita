@@ -9,6 +9,9 @@
 #   Datum:   2026-10-01
 #   Adresse: /aktuelles/altenpflege-2026/
 # Das Bild im Ordner wird automatisch gefunden.
+# Optional in beitrag.md:
+#   linkedin: https://www.linkedin.com/...   -> Button "LinkedIn Beitrag"
+#   download: datei.pdf                      -> Download-Button (Datei im selben Ordner)
 # Ordner, die mit _ beginnen (z. B. _vorlage), werden nicht veröffentlicht.
 
 module Aktuelles
@@ -40,10 +43,27 @@ module Aktuelles
 
         doc.data["image"] ||= bild_im_ordner(sammlung, doc)
         doc.data["image_alt"] ||= doc.data["title"]
+
+        # Optional: Download-Datei aus dem Ordner (Feld "download: dateiname.pdf")
+        if doc.data["download"]
+          datei = datei_im_ordner(sammlung, doc, doc.data["download"].to_s)
+          if datei
+            doc.data["download_url"] = datei.url
+          else
+            Jekyll.logger.warn "Aktuelles:", "Download-Datei '#{doc.data["download"]}' nicht gefunden in #{ordner}"
+          end
+        end
       end
     end
 
     private
+
+    def datei_im_ordner(sammlung, doc, name)
+      ordner = File.dirname(doc.path)
+      sammlung.files.find do |f|
+        File.dirname(f.path) == ordner && File.basename(f.path) == name
+      end
+    end
 
     def ordner_von(doc)
       File.basename(File.dirname(doc.path))

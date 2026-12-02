@@ -10,23 +10,33 @@
 
             <div class="navbar-links">
 
-                <a href="{{ '/aktuelles/' | relative_url }}"
-                   data-label="Aktuelles"
-                   class="{% if page.url contains '/aktuelles/' %}active{% endif %}">
-                    Aktuelles
-                </a>
-
                 <a href="{{ '/kurzdarstellung/' | relative_url }}"
                    data-label="Kurzdarstellung"
                    class="{% if page.url == '/kurzdarstellung/' %}active{% endif %}">
                     Kurzdarstellung
                 </a>
 
+                <a href="{{ '/aktuelles/' | relative_url }}"
+                   data-label="Aktuelles"
+                   class="{% if page.url contains '/aktuelles/' %}active{% endif %}">
+                    Aktuelles
+                </a>
+
+                <a href="{{ '/verbundpartner/' | relative_url }}"
+                   data-label="Verbundpartner"
+                   class="{% if page.url == '/verbundpartner/' %}active{% endif %}">
+                    Verbundpartner
+                </a>
+
+                {% comment %}
+                ERGEBNISSE vorübergehend versteckt. Zum Einblenden diese
+                Zeile und die Zeile "endcomment" unten entfernen.
                 <a href="{{ '/ergebnisse/' | relative_url }}"
                    data-label="Ergebnisse"
                    class="{% if page.url contains '/ergebnisse/' %}active{% endif %}">
                     Ergebnisse
                 </a>
+                {% endcomment %}
 
                 <a href="{{ '/fragebogen/' | relative_url }}"
                    data-label="Fragebogen"

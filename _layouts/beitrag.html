@@ -40,6 +40,39 @@
 
         {{ content }}
 
+        <!-- Optional: LinkedIn-Beitrag, direkt nach dem Text -->
+        {% if page.linkedin %}
+        <div class="beitrag-actions">
+            <a class="hero-button" href="{{ page.linkedin }}" target="_blank" rel="noopener noreferrer">
+                LinkedIn Beitrag
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Optional: Vorschau der Download-Datei (PDF oder Bild) -->
+        {% if page.download_url %}
+        {% assign dl_ext = page.download_url | split: "." | last | downcase %}
+        {% if dl_ext == "pdf" %}
+        <iframe class="beitrag-preview beitrag-preview-pdf"
+                src="{{ page.download_url | relative_url }}#toolbar=0&navpanes=0&view=Fit"
+                title="Vorschau: {{ page.download_text | default: page.download }}"
+                loading="lazy"></iframe>
+        {% elsif dl_ext == "png" or dl_ext == "jpg" or dl_ext == "jpeg" or dl_ext == "webp" or dl_ext == "gif" %}
+        <img class="beitrag-preview"
+             src="{{ page.download_url | relative_url }}"
+             alt="Vorschau: {{ page.download_text | default: page.download }}">
+        {% endif %}
+        {% endif %}
+
+        <!-- Optional: Download-Button, unter der Vorschau -->
+        {% if page.download_url %}
+        <div class="beitrag-actions">
+            <a class="hero-button" href="{{ page.download_url | relative_url }}" download>
+                {{ page.download_text | default: "Download" }}
+            </a>
+        </div>
+        {% endif %}
+
     </div>
 </main>
 

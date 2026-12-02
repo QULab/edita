@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+{% include head.html css="verbundpartner" %}
+
+<body>
+
+{% include header.html %}
+
+
+<!-- SEITENTITEL -->
+
+<section class="page-header">
+    <div class="site-container">
+        <h1>{{ page.title }}</h1>
+    </div>
+</section>
+
+
+<!-- INHALT -->
+
+<main class="page-content">
+    <div class="site-container">
+
+        {{ content }}
+
+        <!-- Liste der Institute aus der Front Matter von pages/verbundpartner.md -->
+        <ul class="partner-list">
+            {% for partner in page.partner %}
+            <li class="partner">
+
+                {% if partner.logos %}
+                    {% assign logo_liste = partner.logos %}
+                {% else %}
+                    {% assign logo_liste = partner.logo | split: "|" %}
+                {% endif %}
+
+                <div class="partner-logo">
+                    {% for logo in logo_liste %}
+                    {% if partner.link %}
+                    <a href="{{ partner.link }}" target="_blank" rel="noopener noreferrer">
+                        <img src="{{ logo | relative_url }}" alt="Logo: {{ partner.name }}">
+                    </a>
+                    {% else %}
+                    <img src="{{ logo | relative_url }}" alt="Logo: {{ partner.name }}">
+                    {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="partner-text">
+                    <h2 class="partner-name">
+                        {% if partner.link %}
+                        <a href="{{ partner.link }}" target="_blank" rel="noopener noreferrer">{{ partner.name }}</a>
+                        {% else %}
+                        {{ partner.name }}
+                        {% endif %}
+                    </h2>
+
+                    {% if partner.beschreibung %}
+                    <p>{{ partner.beschreibung }}</p>
+                    {% endif %}
+                </div>
+
+            </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+</main>
+
+
+{% include footer.html %}
+
+</body>
+</html>
