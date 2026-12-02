@@ -27,20 +27,20 @@ download_title: Downloads
 download_cards:
   - title: Handbuch
     text: >
-      Erklärt die wichtigsten Funktionen von EditA und gibt Hinweise zur Nutzung.
+      Ihr Einstieg in EditA: Wir zeigen Ihnen die wichtigsten Funktionen und wie Sie damit arbeiten.
     file: /assets/downloads/datei-1.pdf
     gesperrt: true      # zum Freischalten diese Zeile löschen und "button" anpassen
     button: Demnächst verfügbar
 
   - title: Fragebogen
     text: >
-      Erstellt einen individuellen Fragebogen zur Bewertung Ihrer Technologie, als PDF zum Download oder zum Ausfüllen online.
+      Bewerten Sie Ihre Technologie mit einem individuellen Fragebogen, als PDF zum Download oder zum Ausfüllen online.
     seite: /fragebogen/
     button: Zum Fragebogen
 
   - title: Auswertung
     text: >
-      Unterstützt die einfache Analyse Ihrer erhobenen Ergebnisse mit einem Excel-Sheet.
+      Werten Sie Ihre Ergebnisse einfach selbst aus, mit einer fertigen Excel-Vorlage.
     file: /assets/downloads/datei-3.pdf
     gesperrt: true      # zum Freischalten diese Zeile löschen und "button" anpassen
     button: Demnächst verfügbar
