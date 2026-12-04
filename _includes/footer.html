@@ -52,25 +52,24 @@
     <div class="site-container footer-bottom">
 
         <div class="footer-block">
-            <h2 class="footer-heading">Kontakt</h2>
+            <h2 class="footer-heading">Projektadresse</h2>
 
             <address class="footer-address">
                 {{ site.projekt.name }}<br>
                 {{ site.projekt.institution }}<br>
                 {{ site.projekt.strasse }}<br>
                 {{ site.projekt.ort }}<br>
-                <a href="mailto:{{ site.projekt.email }}">{{ site.projekt.email }}</a>
+                {% if site.projekt.link %}
+                <a href="{{ site.projekt.link }}" target="_blank" rel="noopener noreferrer">{{ site.projekt.link | remove: 'https://' | remove: 'http://' | remove: '/' }}</a>
+                {% endif %}
             </address>
 
             <!-- Interne Seite (/impressum/) oder externe Adresse (https://...) -->
             {% assign impressum = site.projekt.impressum %}
             {% unless impressum contains '://' %}{% assign impressum = impressum | relative_url %}{% endunless %}
-            {% assign datenschutz = site.projekt.datenschutz %}
-            {% unless datenschutz contains '://' %}{% assign datenschutz = datenschutz | relative_url %}{% endunless %}
 
             <nav class="footer-legal" aria-label="Rechtliches">
-                <a href="{{ impressum }}">Impressum</a>
-                <a href="{{ datenschutz }}">Datenschutz</a>
+                <a href="{{ impressum }}">Impressum &amp; Datenschutz</a>
             </nav>
         </div>
 

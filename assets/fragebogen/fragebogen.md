@@ -24,28 +24,32 @@
     - Zahl: Frage                   kurze Schreiblinie für eine Zahl
     Skala: A | B | C | D | E        Beschriftung der 5er-Skala (vor den Aussagen)
     Skala: A | B || X | Y           "||" = hellgrauer senkrechter Strich an dieser Stelle
+    Hinweis: Text                   steht über jeder folgenden Aussagen-Tabelle, auch auf
+                                    Folgeseiten (mehrere Zeilen direkt untereinander möglich)
     1. Aussage                      Aussage mit 5er-Skala, wird automatisch durchnummeriert
     ---                             Seitenumbruch: alles danach beginnt auf einer neuen Seite
     ### Offene Frage                Freitext-Frage, darunter ein Antwortkasten
     Text direkt unter ###           Beschreibung zur offenen Frage
 
   **fett** funktioniert in jedem Text.
+  \ am Zeilenende = Zeilenumbruch in normalem Text (ohne Absatzabstand).
   Leerzeile zwischen den Teilen lassen.
 -->
 
 # Fragebogen zur Technologie NAME
 
-Bitte bilden Sie Ihren persönlichen Code. Er dient nur dazu, Ihre beiden Fragebögen einander zuzuordnen. Ihr Name wird nicht erfasst.
+- Ja/Nein: Haben Sie in den letzten vier Wochen mit NAME gearbeitet?
 
-- Zweiter Buchstabe des Vornamens Ihrer Mutter (Ist dieser nicht bekannt, verwenden Sie bitte den Vornamen Ihrer engsten Bezugsperson), z. B. Maria: **A**
-- Tag Ihres Geburtstags (zweistellig), z. B. 7. März: **07**
-- Erster Buchstabe Ihres Geburtsorts, z. B. Berlin: **B**
+Bitte bilden Sie Ihren persönlichen Code. Mit diesem Code können wir Ihre beiden Fragebögen (heute und in etwa vier Wochen) einander zuordnen, ohne Ihren Namen zu kennen. Ihr Name wird nicht erfasst.
 
-Ihr Code wäre in diesem Beispiel: **A07B**
+- Zweiter Buchstabe des Vornamens Ihrer Mutter oder einer Ihnen nahestehenden Person (nur ein Buchstabe):
+- Tag Ihres Geburtstags (nur der Tag, zweistellig, z. B. 07 – nicht das ganze Datum):
+- Erster Buchstabe Ihres Geburtsorts (nur ein Buchstabe):
+
+**Beispiel: Ihre Mutter heißt Maria, Sie haben am 07. März Geburtstag und sind in Hamburg geboren. Ihr Code lautet dann: A 07 H**.
 
 - Code: Ihr persönlicher Code: | 1 2 1
 
-- Ja/Nein: Haben Sie in den letzten vier Wochen mit NAME gearbeitet?
 
 - Auswahl: In welchem Bereich arbeiten Sie? | ambulante Pflege | stationäre Langzeitpflege | anderer Bereich, und zwar: ___ | keine Angabe
 
@@ -67,22 +71,32 @@ Ihr Code wäre in diesem Beispiel: **A07B**
 
 ---
 ## Anleitung
-In diesem Fragebogen geht es um NAME, also [kurze Beschreibung der Anwendung]. Bitte beziehen Sie alle Antworten nur auf NAME, nicht auf andere Technik in Ihrer Einrichtung.
-Denken Sie bei Ihren Antworten bitte an Ihre Arbeit in den letzten vier Wochen.
-Es gibt keine richtigen oder falschen Antworten. Uns interessiert Ihre persönliche Einschätzung. Wenn eine Aussage für NAME gar nicht passt, wählen Sie bitte „trifft auf NAME nicht zu“.
+In diesem Fragebogen geht es um NAME. Bitte beziehen Sie alle Antworten **nur auf NAME**, nicht auf andere Technik in Ihrer Einrichtung.
+Bitte denken Sie bei Ihren Antworten an Ihre derzeitige Arbeit mit NAME in den **letzten vier Wochen**.\
+Bewerten Sie, wie sehr Sie den folgenden Aussagen aufgrund Ihrer eigenen Erfahrungen zustimmen. Es gibt keine richtigen oder falschen Antworten. Uns interessiert Ihre persönliche Einschätzung.\
+Wenn Sie eine Leitungsfunktion haben: Bitte beziehen Sie die Aussagen auf Ihre **eigene Arbeit**, nicht auf die Arbeit Ihrer Mitarbeitenden.
 
+Mit **„teils/teils“** geben Sie an, dass die Aussage nach Ihrer Erfahrung nur teilweise zutrifft. Diese Antwort bedeutet nicht, dass Sie die Aussage nicht beurteilen können.\
+Wählen Sie **„trifft auf NAME nicht zu“**, wenn sich die Aussage auf eine Funktion oder einen Arbeitsbereich bezieht, den NAME nicht unterstützt.\
+Wählen Sie **„kann ich nicht beurteilen“**, wenn die Aussage grundsätzlich zutreffen könnte, Ihnen aber eigene Erfahrungen oder Informationen für eine Einschätzung fehlen.\
+
+---
 
 Skala: stimme überhaupt nicht zu | stimme eher nicht zu | teils / teils | stimme eher zu | stimme voll und ganz zu || trifft auf NAME nicht zu | kann ich nicht beurteilen
 
+Hinweis: Bitte denken Sie an **Ihre Arbeit** mit NAME in den **letzten vier Wochen**.
+Hinweis: **„trifft auf NAME nicht zu“** = Die Aussage betrifft eine Funktion oder einen Arbeitsbereich, den NAME nicht unterstützt.
+Hinweis: **„kann ich nicht beurteilen“** = Die Aussage könnte zutreffen, aber Ihnen fehlen eigene Erfahrungen oder Informationen.
+
 ## Wie wirkt sich NAME auf Ihre Arbeit aus?
 1. NAME unterstützt mich dabei, zu erkennen, welche Aufgaben besonders wichtig sind.
-2. NAME unterstützt mich dabei, mich auf meine Kernaufgaben zu konzentrieren.
+2. NAME unterstützt mich dabei, mich auf meine Hauptaufgaben zu konzentrieren.
 3. Mit NAME kann ich selbst entscheiden, welchen Arbeitsschritt ich als Nächstes mache.
 4. Mit NAME kann ich selbst bestimmen, wann ich einzelne Aufgaben erledige.
 5. NAME schränkt mich bei meiner Arbeit ein.
-6. Mit NAME kann ich die Arbeit so machen, wie ich es für richtig halte.
-7. NAME unterstützt mich dabei, fachliche Entscheidungen im Versorgungsalltag zu treffen.
-8. NAME unterstützt mich dabei, wichtige Informationen leicht zu finden.
+6. NAME unterstützt mich dabei, Entscheidungen zu treffen.
+7. Mit NAME kann ich die Arbeit so machen, wie ich es für richtig halte.
+8. NAME unterstützt mich dabei, wichtige Informationen weiterzugeben.
 9. Durch NAME stehen mir wichtige Informationen bei Bedarf bereit.
 10. NAME unterstützt mich dabei, wichtige Informationen mit Kolleg:innen schnell auszutauschen.
 
@@ -90,12 +104,12 @@ Skala: stimme überhaupt nicht zu | stimme eher nicht zu | teils / teils | stimm
 
 ## Wie wirkt sich NAME auf Ihre Entlastung bei der Arbeit aus?
 11. NAME unterstützt mich, bei wiederkehrenden Aufgaben Zeit zu sparen.
-12. Mit NAME brauche ich zusätzlich Zeit für Aufgaben (z.B. Dokumentation,…).
-13. Durch NAME gewinne ich Zeit für Aufgaben, die zusätzlich zur Versorgung anfallen.
+12. Mit NAME brauche ich mehr Zeit für Aufgaben (z.B. Dokumentation,…).
+13. Durch NAME gewinne ich Zeit.
 14. NAME macht mir zusätzliche Arbeit.
 15. Mit NAME muss ich mir nicht alle wichtigen Informationen merken.
 16. Durch NAME erhalte ich mehr Informationen, als ich verarbeiten kann.
-17. NAME hilft mir bei schwierigen Aufgaben.
+17. NAME unterstützt mich bei schwierigen Aufgaben.
 18. Durch NAME muss ich meine laufende Tätigkeit häufig unterbrechen.
 19. NAME unterstützt mich bei körperlich anstrengenden Tätigkeiten.
 20. NAME spart mir Wege bei der Arbeit.
@@ -107,20 +121,20 @@ Skala: stimme überhaupt nicht zu | stimme eher nicht zu | teils / teils | stimm
 ---
 
 ## Wie wirkt sich NAME auf die Versorgung der Menschen aus, die Sie pflegen?
-25. NAME unterstützt mich dabei, auf pflegerelevante Informationen zuzugreifen.
-26. NAME unterstützt mich dabei, die Ressourcen versorgter Personen zu erkennen.
+25. NAME unterstützt mich dabei, auf pflegerelevante Informationen zuzugreifen. Beispiele sind Pflegeplanung, Vitalwerte, Übergabeinformationen.
+26. NAME unterstützt mich dabei, die Fähigkeiten und Stärken (Ressourcen) versorgter Personen zu erkennen.
 27. NAME unterstützt mich dabei, pflegerelevante Risiken frühzeitig zu erkennen.
 28. NAME unterstützt mich dabei, pflegerische Maßnahmen an die individuellen Bedürfnisse versorgter Personen anzupassen.
 29. NAME unterstützt mich dabei, notwendige pflegerische Maßnahmen vollständig durchzuführen.
 30. NAME unterstützt mich dabei, pflegerische Maßnahmen rechtzeitig durchzuführen.
 31. NAME unterstützt mich dabei, die Wirksamkeit pflegerischer Maßnahmen zu beurteilen.
-32. NAME unterstützt mich dabei, pflegerelevante Informationen mit anderen Berufsgruppen auszutauschen.
-33. NAME unterstützt mich dabei, versorgten Personen pflegerelevante Informationen verständlich zu vermitteln.
-34. NAME unterstützt mich dabei, auf psychosoziale Bedürfnisse versorgter Personen einzugehen.
+32. NAME unterstützt mich dabei, pflegerelevante Informationen mit anderen Berufsgruppen auszutauschen. Beispiele sind Ärzt:innen, Therapeut:innen, soziale Betreuung, Hauswirtschaft.
+33. NAME unterstützt mich dabei, versorgten Personen Informationen zu ihrer Pflege verständlich zu erklären.
+34. NAME unterstützt mich dabei, auf seelische und soziale Bedürfnisse versorgter Personen einzugehen. Beispiele sind Zuwendung, Gespräche, Kontakte.
 35. NAME unterstützt mich dabei, mich auf die versorgte Person zu konzentrieren.
 36. NAME unterstützt mich dabei, versorgte Personen an Entscheidungen über ihre Versorgung zu beteiligen.
 37. NAME unterstützt mich dabei, die Selbstbestimmung versorgter Personen zu fördern.
-38. NAME beeinträchtigt die Privatsphäre versorgter Personen.
+38. Durch NAME wird die Privatsphäre versorgter Personen gestört. Beispiele sind Ruhe, Rückzug, Intimsphäre.
 39. NAME unterstützt mich dabei, für die Sicherheit der versorgten Personen zu sorgen.
 40. Insgesamt trägt NAME zu einer guten Qualität der pflegerischen Versorgung bei.
 

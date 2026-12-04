@@ -39,7 +39,7 @@ texte:
   titel:          { groesse: 20,  fett: true,  farbe: petrol, abstand_unten: 10 }
   absatz:         { groesse: 10,               farbe: grau,   abstand_unten: 6 }
   ueberschrift:   { groesse: 12,  fett: true,  farbe: petrol, abstand_oben: 14, abstand_unten: 4 }
-  ja_nein:        { groesse: 11,  fett: true,  farbe: text,   abstand_oben: 12, abstand_unten: 6 }
+  ja_nein:        { groesse: 11,  fett: true,  farbe: text,   abstand_oben: 12, abstand_unten: 28 }
   frage:          { groesse: 11,  fett: true,  farbe: text,   abstand_oben: 12, abstand_unten: 6 }   # Code, Zahl, Auswahl, Einschätzung
   antwort:        { groesse: 10,               farbe: text }   # Antwortmöglichkeiten unter den Fragen
   liste:          { groesse: 10,               farbe: text,   abstand_oben: 4,  abstand_unten: 6 }   # Aufzählungspunkte "- Text"

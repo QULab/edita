@@ -45,6 +45,8 @@ export function markdownLesen(md) {
     let trennerNach = 0;      // Strich nach dieser Skalen-Spalte (0 = kein Strich)
     let satzanfang = "";      // gemeinsamer Satzanfang für die nächste Aussagen-Tabelle
     let absatz = [];
+    let hinweis = [];         // Text über jeder Aussagen-Tabelle ("Hinweis:")
+    let hinweisOffen = false; // true, solange "Hinweis:"-Zeilen direkt aufeinander folgen
 
     function absatzAbschliessen() {
         if (!absatz.length) return;
@@ -64,6 +66,15 @@ export function markdownLesen(md) {
         let m;
 
         if (zeile === "") { absatzAbschliessen(); return; }
+
+        if ((m = zeile.match(/^Hinweis:s*(.*)$/i))) {
+            absatzAbschliessen();
+            if (!hinweisOffen) hinweis = [];    // neue Gruppe ersetzt die alte
+            hinweis.push(m[1].trim());
+            hinweisOffen = true;
+            return;
+        }
+        hinweisOffen = false;
 
         if (/^-{3,}$/.test(zeile)) {
             absatzAbschliessen();
@@ -137,7 +148,7 @@ export function markdownLesen(md) {
             if (letztes && letztes.typ === "likert") {
                 letztes.aussagen.push(m[1]);
             } else {
-                teile.push({ typ: "likert", skala: skala, trennerNach: trennerNach, satzanfang: satzanfang, aussagen: [m[1]] });
+                teile.push({ typ: "likert", skala: skala, trennerNach: trennerNach, satzanfang: satzanfang, hinweis: hinweis, aussagen: [m[1]] });
                 satzanfang = "";        // gilt nur für diese eine Tabelle
             }
         } else if ((m = zeile.match(/^[-*•]\s+(.*)$/))) {
@@ -147,7 +158,8 @@ export function markdownLesen(md) {
             if (letztes && letztes.typ === "liste") letztes.punkte.push(m[1]);
             else teile.push({ typ: "liste", punkte: [m[1]] });
         } else {
-            absatz.push(zeile);
+            // "\" am Zeilenende = Zeilenumbruch innerhalb des Absatzes
+            absatz.push(zeile.replace(/\s*\\$/, "\n"));
         }
     });
     absatzAbschliessen();

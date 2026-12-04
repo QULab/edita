@@ -10,6 +10,12 @@
 
             <div class="navbar-links">
 
+                <a href="{{ '/' | relative_url }}"
+                   data-label="Home"
+                   class="{% if page.url == '/' %}active{% endif %}">
+                    Home
+                </a>
+
                 <a href="{{ '/kurzdarstellung/' | relative_url }}"
                    data-label="Kurzdarstellung"
                    class="{% if page.url == '/kurzdarstellung/' %}active{% endif %}">

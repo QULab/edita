@@ -1,7 +1,11 @@
 ---
 layout: default
-title: Impressum
+title: Impressum & Datenschutz
 permalink: /impressum/
 ---
 
-*Inhalt folgt.*
+## Impressum
+
+
+
+## Datenschutz

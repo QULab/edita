@@ -18,14 +18,13 @@ defaults:
 # Projektadresse für die untere Zeile im Footer
 # (PLATZHALTER: bitte durch die echte Adresse ersetzen)
 projekt:
-  name: EditA
-  institution: Institut Arbeit und Technik
-  strasse: Musterstraße 1
-  ort: 12345 Musterstadt
-  email: kontakt@example.org
+  name: Institut Arbeit und Technik
+  institution: Westfälische Hochschule, Gelsenkirchen Bocholt Recklinghausen
+  strasse: Munscheidstraße 14
+  ort: 45886 Gelsenkirchen
+  link: https://www.iat.eu/
   # Link zur Anmeldung für die Mailingliste
   mailingliste: https://www.listserv.dfn.de/sympa/info/edita-infos
-  # Links unter "Kontakt" im Footer. Entweder eigene Seite (/impressum/)
-  # oder ganze Adresse der Institution (https://...)
+  # Link "Impressum & Datenschutz" im Footer. Entweder eigene Seite
+  # (/impressum/) oder ganze Adresse der Institution (https://...)
   impressum: /impressum/
-  datenschutz: /datenschutz/

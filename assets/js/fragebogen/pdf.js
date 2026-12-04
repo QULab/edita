@@ -335,7 +335,12 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
             break;
 
         case "absatz":
-            inhalt.push({ text: gesetzt(t.text, BREITE, "absatz"), style: "absatz" });
+            // "\n" (im Markdown "\" am Zeilenende) beginnt eine neue Zeile
+            inhalt.push({
+                text: t.text.split("\n").flatMap((zeile, i) =>
+                    (i ? ["\n"] : []).concat(gesetzt(zeile.trim(), BREITE, "absatz"))),
+                style: "absatz"
+            });
             break;
 
         case "liste":
@@ -405,7 +410,8 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
                 if (ueberschrift.pageBreak === "before") neueSeite = true;   // Seitenumbruch bleibt erhalten
                 start = inhalt.length;
             }
-            const vorKopf = ueberschrift ? 1 : 0;    // Anzahl Zeilen über dem Skalenkopf
+            const hinweis = t.hinweis || [];
+            const vorKopf = (ueberschrift ? 1 : 0) + (hinweis.length ? 1 : 0);   // Anzahl Zeilen über dem Skalenkopf
 
             // Spaltenbreiten: Bei vielen Skalen-Stufen werden die Skalen-Spalten schmaler,
             // damit für den Text mindestens "text_mindestbreite" bleibt.
@@ -453,7 +459,19 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
             const a = textStil("aussage");
             const zeilenHoehe = a.groesse * a.zeilenhoehe * 1.172;
 
-            const zeilen = t.aussagen.map((aussage) => {
+            // Linie zwischen zwei Aussagen: wir zeichnen sie selbst ÜBER der folgenden Aussage.
+            // So wandert sie beim Seitenumbruch mit und bleibt nicht am Seitenende stehen.
+            // Jede Zelle zeichnet nur ihr Stück: ein Strich, der breiter als die Spalte ist,
+            // würde die Spalte aufziehen.
+            const stueck = (x, laenge) => ({
+                relativePosition: { x: x, y: -T.zellabstand },     // nimmt keinen Platz ein
+                alignment: "left",
+                canvas: [{ type: "line", x1: 0, y1: 0, x2: laenge, y2: 0,
+                           lineWidth: T.linie_zeilen.staerke, lineColor: farbe(T.linie_zeilen.farbe) }]
+            });
+            const ZWISCHEN = 8;     // Innenabstand zwischen zwei Spalten (6 + 2, siehe layout unten)
+
+            const zeilen = t.aussagen.map((aussage, z) => {
                 nummer++;
                 // Matrix: normale Wörter nicht trennen, sondern in die nächste Zeile (nur der Name wird getrennt)
                 const text = gesetzt(nummer + ".  " + aussage, textSpalte, "aussage", true);
@@ -465,30 +483,44 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
 
                 const zellHoehe = Math.max(textZeilen * zeilenHoehe, oben + STIL.kaestchen.groesse + 1);
 
-                return [{ text: text, style: "aussage" }]
+                const aussageZelle = { text: text, style: "aussage" };
+                const erste = z === 0;      // über der ersten Aussage liegt schon die Linie des Skalenkopfs
+
+                return [erste ? aussageZelle : { stack: [stueck(0, textSpalte - 0.01), aussageZelle] }]
                     .concat(t.skala.map((_, i) => {
                         const zelle = { stack: [kaestchen()], alignment: "center", margin: [0, oben, 0, 0] };
-                        if (i + 1 !== trennSpalte) return zelle;
-                        return { stack: [strich(-T.zellabstand + LUECKE, zellHoehe + 2 * T.zellabstand - 2 * LUECKE), zelle] };
+                        const striche = erste ? [] : [stueck(-ZWISCHEN, ZWISCHEN), stueck(0, spalte)];
+                        if (i + 1 === trennSpalte) {
+                            striche.push(strich(-T.zellabstand + LUECKE, zellHoehe + 2 * T.zellabstand - 2 * LUECKE));
+                        }
+                        return striche.length ? { stack: striche.concat([zelle]) } : zelle;
                     }));
             });
+
+            // Zeilen über dem Skalenkopf (über die ganze Breite): Überschrift, Hinweis
+            const ganzeBreite = (zelle) => [Object.assign({ colSpan: anzahl + 1, alignment: "left" }, zelle)]
+                .concat(t.skala.map(() => ({})));
+            const kopfOben = [];
+            if (ueberschrift) kopfOben.push(ganzeBreite({ text: ueberschrift.text, style: "ueberschrift", margin: [0, 0, 0, 0] }));
+            if (hinweis.length) {
+                kopfOben.push(ganzeBreite({
+                    stack: hinweis.map((h) => ({ text: gesetzt(h, BREITE, "absatz"), style: "absatz", margin: [0, 0, 0, 0] }))
+                }));
+            }
 
             inhalt.push({
                 margin: [0, T.abstand_oben, 0, T.abstand_unten],
                 table: {
-                    headerRows: 1 + vorKopf,       // Überschrift + Skalenkopf wiederholen sich auf jeder Seite
+                    headerRows: 1 + vorKopf,       // Überschrift + Hinweis + Skalenkopf wiederholen sich auf jeder Seite
                     dontBreakRows: true,
                     widths: ["*"].concat(t.skala.map(() => spalte)),
-                    body: (ueberschrift
-                        ? [[{ text: ueberschrift.text, style: "ueberschrift", colSpan: anzahl + 1,
-                              alignment: "left", margin: [0, 0, 0, 0] }]
-                              .concat(t.skala.map(() => ({})))]
-                        : []).concat([kopf]).concat(zeilen)
+                    body: kopfOben.concat([kopf]).concat(zeilen)
                 },
                 layout: {
                     // Linie unter dem Skalenkopf = Linie Nr. 1 + vorKopf; über der Überschrift und zwischen Überschrift und Skala keine
-                    hLineWidth: (i) => (i <= vorKopf ? 0 : i === 1 + vorKopf ? T.linie_kopf.staerke : T.linie_zeilen.staerke),
-                    hLineColor: (i) => farbe(i === 1 + vorKopf ? T.linie_kopf.farbe : T.linie_zeilen.farbe),
+                    // Die Linien zwischen den Aussagen zeichnet linieDarueber() (siehe oben)
+                    hLineWidth: (i) => (i === 1 + vorKopf ? T.linie_kopf.staerke : 0),
+                    hLineColor: () => farbe(T.linie_kopf.farbe),
                     vLineWidth: () => 0,             // Trennstrich zeichnen wir selbst (siehe oben)
                     // erste/letzte Spalte ohne Innenabstand: Text steht auf der Linie des Seitenrands
                     paddingLeft:  (i) => (i === 0 ? 0 : 2),
