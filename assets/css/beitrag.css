@@ -21,7 +21,7 @@
 }
 
 
-/* Datum (zwischen Bild und Text) */
+/* Datum (über dem Text) */
 .beitrag-date {
     display: block;
     margin-bottom: 20px;
@@ -36,7 +36,7 @@
     display: block;
     width: 100%;
     max-width: 720px;
-    margin-top: 32px;
+    margin: 32px auto 0;            /* mittig */
 
     border: 1px solid var(--color-border);
     background: var(--color-bg-light);
@@ -52,35 +52,51 @@
     }
 }
 
-/* Buttons unter dem Text (LinkedIn / Download) */
+/* Buttons unter der Vorschau (Download / LinkedIn), mittig */
 .beitrag-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
-    margin-top: 20px;
+    margin: 20px auto 0;
 }
 
 /* Aussehen kommt von .hero-button (style.css), wie bei den anderen Buttons */
 
 
-/* Bild direkt unter dem Titel: so breit wie die Linie unter dem Titel,
-   als breites Rechteck zugeschnitten */
-.beitrag-content .site-container > .beitrag-image {
+/* Text links, Bild rechts: zusammen so breit wie die Linie unter dem Titel */
+.beitrag-content .site-container > .beitrag-intro-mit-bild {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    gap: 40px;
+    align-items: start;
     max-width: none;
 }
 
-.beitrag-image {
-    display: block;
-    width: 100%;
-    aspect-ratio: 21 / 9;
-    object-fit: contain;
-    background: #ffffff;
-    margin-bottom: 20px;
+.beitrag-intro-mit-bild .beitrag-text {
+    grid-column: 1;
+    grid-row: 1;
 }
 
-/* Handy: etwas höher, sonst wird das Bild zu flach */
-@media (max-width: 700px) {
-    .beitrag-image {
-        aspect-ratio: 16 / 9;
+.beitrag-image {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Tablet/Handy: Bild über dem Text */
+@media (max-width: 800px) {
+    .beitrag-content .site-container > .beitrag-intro-mit-bild {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .beitrag-image,
+    .beitrag-intro-mit-bild .beitrag-text {
+        grid-column: 1;
+        grid-row: auto;
     }
 }
