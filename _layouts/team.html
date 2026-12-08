@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+{% include head.html css="team" %}
+
+<body>
+
+{% include header.html %}
+
+
+<!-- SEITENTITEL -->
+
+<section class="page-header">
+    <div class="site-container">
+        <h1>{{ page.title }}</h1>
+    </div>
+</section>
+
+
+<!-- INHALT -->
+
+<main class="page-content">
+    <div class="site-container">
+
+        {{ content }}
+
+        <!-- Liste der Institute aus der Front Matter von pages/team.md -->
+        <ul class="partner-list">
+            {% for partner in page.partner %}
+            <li class="partner">
+
+                <!-- Logo links, alles andere rechts daneben -->
+                <div class="partner-logo">
+                    {% for logo in partner.logos %}
+                    <img src="{{ logo | relative_url }}" alt="Logo: {{ partner.name }}">
+                    {% endfor %}
+                </div>
+
+                <div class="partner-text">
+
+                <h2 class="partner-name">
+                    {% if partner.link %}
+                    <a href="{{ partner.link }}" target="_blank" rel="noopener noreferrer">{{ partner.name }}</a>
+                    {% else %}
+                    {{ partner.name }}
+                    {% endif %}
+                </h2>
+
+                {% if partner.beschreibung %}
+                <p class="partner-beschreibung">{{ partner.beschreibung }}</p>
+                {% endif %}
+
+                {% if partner.aufgaben %}
+                <p class="partner-aufgaben">{{ partner.aufgaben }}</p>
+                {% endif %}
+
+                {% if partner.personen %}
+                <ul class="person-list">
+                    {% for person in partner.personen %}
+                    <li class="person">
+                        <!-- ohne eigenes Foto erscheint die Silhouette -->
+                        {% assign foto = person.foto | default: "/assets/images/person-platzhalter.svg" %}
+                        <img class="person-foto" src="{{ foto | relative_url }}" alt="">
+
+                        <span class="person-name">
+                            {% if person.link %}
+                            <a href="{{ person.link }}" target="_blank" rel="noopener noreferrer">{{ person.name }}</a>
+                            {% else %}
+                            {{ person.name }}
+                            {% endif %}
+                        </span>
+
+                        <!-- Titel nur bei studentischen Mitarbeitenden anzeigen, alle anderen sind ausgeblendet -->
+                        {% if person.titel contains "Studentisch" %}
+                        <span class="person-titel">{{ person.titel }}</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                </div>
+
+            </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+</main>
+
+
+{% include footer.html %}
+
+</body>
+</html>

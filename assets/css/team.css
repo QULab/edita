@@ -1,0 +1,128 @@
+/* =========================================================
+   TEAM (team.html)
+   ---------------------------------------------------------
+   Wird zusätzlich zu style.css geladen.
+   Ein Block pro Institut untereinander, darin die
+   Personen nebeneinander.
+   ========================================================= */
+
+/* etwas breiter als Lesetext, wegen der Logo-Spalte */
+.page-content .site-container > .partner-list {
+    max-width: 960px;
+}
+
+.partner-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.partner {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);   /* Logo | Text */
+    gap: 32px;
+    align-items: start;
+
+    padding: 32px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* mehrere Logos eines Eintrags stehen untereinander */
+.partner-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.partner-logo img {
+    display: block;
+    max-width: 100%;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* IAT größer: soll unten mit dem Beschreibungstext abschließen */
+.partner-logo img[src$="iat.png"] {
+    height: 82px;
+}
+
+/* Handy: Logo über dem Text */
+@media (max-width: 700px) {
+    .partner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .partner-logo {
+        align-items: flex-start;
+    }
+}
+
+.partner:first-child {
+    padding-top: 0;
+}
+
+.partner:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.page-content .partner-name {
+    margin: 0 0 8px;
+
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.partner-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.partner-name a:hover {
+    text-decoration: underline;
+}
+
+.page-content .partner-beschreibung,
+.page-content .partner-aufgaben {
+    margin: 0;
+}
+
+.page-content .partner-aufgaben {
+    margin-top: 12px;
+}
+
+
+/* Personen: so viele nebeneinander, wie Platz ist */
+.person-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 160px);
+    gap: 24px 20px;
+    text-align: center;             /* Namen mittig unter dem Bild */
+
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+}
+
+.person-foto {
+    display: block;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 10px;
+    object-fit: cover;
+    border-radius: 50%;             /* rund */
+}
+
+.person-name {
+    display: block;
+    font-weight: 600;
+}
+
+.person-titel {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}

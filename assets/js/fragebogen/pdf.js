@@ -436,9 +436,8 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
             const kopfHoehe = Math.max(anfangHoehe, Math.max(1, Math.max.apply(null, kopfTexte.map(zeilenVon))) * kopfZeilenHoehe);
 
             // Senkrechter Trennstrich ("||" in der Skala). Wir zeichnen ihn selbst je Zeile,
-            // 2 pt vor jeder waagerechten Linie endend, damit er diese nicht überdeckt.
+            // die Stücke schließen lückenlos aneinander an und ergeben eine durchgezogene Linie.
             // Er liegt mittig im Spalt (6 + 2 pt Innenabstand) links der Spalte nach "||".
-            const LUECKE = 2;
             const trennSpalte = t.trennerNach ? t.trennerNach + 1 : -1;   // Index im Tabellenkörper (0 = Aussage)
             const strich = (y, laenge) => ({
                 relativePosition: { x: -4, y: y },     // nimmt keinen Platz ein
@@ -452,7 +451,7 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
                     const zelle = { text: g, style: "tabellenkopf" };
                     if (i + 1 !== trennSpalte) return zelle;
                     // oben gibt es keine Linie: Strich beginnt am Tabellenanfang
-                    return { stack: [strich(-T.zellabstand, kopfHoehe + 2 * T.zellabstand - LUECKE), zelle] };
+                    return { stack: [strich(-T.zellabstand, kopfHoehe + 2 * T.zellabstand), zelle] };
                 }));
 
             // Höhe einer Textzeile im PDF: Schriftgröße × Zeilenhöhe × 1,172
@@ -494,7 +493,7 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
                         const zelle = { stack: [kaestchen()], alignment: "center", margin: [0, oben, 0, 0] };
                         const striche = erste ? [] : [stueck(-ZWISCHEN, ZWISCHEN), stueck(0, spalte)];
                         if (i + 1 === trennSpalte) {
-                            striche.push(strich(-T.zellabstand + LUECKE, zellHoehe + 2 * T.zellabstand - 2 * LUECKE));
+                            striche.push(strich(-T.zellabstand, zellHoehe + 2 * T.zellabstand));
                         }
                         return striche.length ? { stack: striche.concat([zelle]) } : zelle;
                     }));
