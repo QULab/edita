@@ -27,27 +27,27 @@
 <main class="page-content beitrag-content">
     <div class="site-container">
 
-        <!-- Bild aus dem Ordner des Beitrags, direkt unter dem Titel -->
-        {% if page.image %}
-        <img class="beitrag-image"
-             src="{{ page.image | relative_url }}"
-             alt="{{ page.image_alt }}">
-        {% endif %}
+        <!-- TEXT LINKS, BILD RECHTS (ohne Bild nur Text) -->
+        <div class="beitrag-intro{% if page.image %} beitrag-intro-mit-bild{% endif %}">
 
-        <time class="beitrag-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">
-            {{ page.date | date: '%d.%m.%Y' }}
-        </time>
+            <!-- Bild aus dem Ordner des Beitrags (am Handy über dem Text) -->
+            {% if page.image %}
+            <img class="beitrag-image"
+                 src="{{ page.image | relative_url }}"
+                 alt="{{ page.image_alt }}">
+            {% endif %}
 
-        {{ content }}
+            <div class="beitrag-text">
 
-        <!-- Optional: LinkedIn-Beitrag, direkt nach dem Text -->
-        {% if page.linkedin %}
-        <div class="beitrag-actions">
-            <a class="hero-button" href="{{ page.linkedin }}" target="_blank" rel="noopener noreferrer">
-                LinkedIn Beitrag
-            </a>
+                <time class="beitrag-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">
+                    {{ page.date | date: '%d.%m.%Y' }}
+                </time>
+
+                {{ content }}
+
+            </div>
+
         </div>
-        {% endif %}
 
         <!-- Optional: Vorschau der Download-Datei (PDF oder Bild) -->
         {% if page.download_url %}
@@ -64,12 +64,19 @@
         {% endif %}
         {% endif %}
 
-        <!-- Optional: Download-Button, unter der Vorschau -->
-        {% if page.download_url %}
+        <!-- Optional: Download- und LinkedIn-Button, unter der Vorschau -->
+        {% if page.download_url or page.linkedin %}
         <div class="beitrag-actions">
+            {% if page.download_url %}
             <a class="hero-button" href="{{ page.download_url | relative_url }}" download>
                 {{ page.download_text | default: "Download" }}
             </a>
+            {% endif %}
+            {% if page.linkedin %}
+            <a class="hero-button" href="{{ page.linkedin }}" target="_blank" rel="noopener noreferrer">
+                LinkedIn Beitrag
+            </a>
+            {% endif %}
         </div>
         {% endif %}
 
