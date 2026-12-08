@@ -42,6 +42,7 @@ const STANDARD = {
     einschaetzung: { stufe_breite: 30, spalte_beschriftet: 56, keine_angabe_abstand: 18, keine_angabe_linie: { staerke: 0.6, farbe: "linie" }, zahlen: false, zahlen_groesse: 8, zahlen_farbe: "grau", abstand_frage: 2, abstand_beschriftung: 8 },
     aussagen_tabelle: {
         skala_spalte: 56, text_mindestbreite: 150, zellabstand: 6, abstand_oben: 6, abstand_unten: 12,
+        zeilen_farbe: "#e8f1f1",
         linie_kopf: { staerke: 1.2, farbe: "petrol" },
         linie_zeilen: { staerke: 0.6, farbe: "linie" },
         trennlinie: { staerke: 0.6, farbe: "linie" }
@@ -471,10 +472,12 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
             });
             const ZWISCHEN = 8;     // Innenabstand zwischen zwei Spalten (6 + 2, siehe layout unten)
 
+            const EINZUG = 4;       // damit der Text nicht am Rand der farbigen Fläche klebt
+
             const zeilen = t.aussagen.map((aussage, z) => {
                 nummer++;
                 // Matrix: normale Wörter nicht trennen, sondern in die nächste Zeile (nur der Name wird getrennt)
-                const text = gesetzt(nummer + ".  " + aussage, textSpalte, "aussage", true);
+                const text = gesetzt(nummer + ".  " + aussage, textSpalte - EINZUG, "aussage", true);
 
                 // pdfmake kann Zellen nicht vertikal zentrieren. Da wir den Umbruch selbst
                 // machen, kennen wir die Zeilenzahl und schieben die Kästchen in die Mitte.
@@ -483,7 +486,7 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
 
                 const zellHoehe = Math.max(textZeilen * zeilenHoehe, oben + STIL.kaestchen.groesse + 1);
 
-                const aussageZelle = { text: text, style: "aussage" };
+                const aussageZelle = { text: text, style: "aussage", margin: [EINZUG, 0, 0, 0] };
                 const erste = z === 0;      // über der ersten Aussage liegt schon die Linie des Skalenkopfs
 
                 return [erste ? aussageZelle : { stack: [stueck(0, textSpalte - 0.01), aussageZelle] }]
@@ -521,6 +524,11 @@ function dokumentBauen(teile, logoSvg, kopfzeile, foerderung, partnerLogos) {
                     // Die Linien zwischen den Aussagen zeichnet linieDarueber() (siehe oben)
                     hLineWidth: (i) => (i === 1 + vorKopf ? T.linie_kopf.staerke : 0),
                     hLineColor: () => farbe(T.linie_kopf.farbe),
+                    // jede zweite Aussage hell hinterlegen (2., 4., …)
+                    fillColor: (i) => {
+                        const z = i - (1 + vorKopf);     // Nummer der Aussage in der Tabelle, ab 0
+                        return z % 2 === 1 && T.zeilen_farbe ? farbe(T.zeilen_farbe) : null;
+                    },
                     vLineWidth: () => 0,             // Trennstrich zeichnen wir selbst (siehe oben)
                     // erste/letzte Spalte ohne Innenabstand: Text steht auf der Linie des Seitenrands
                     paddingLeft:  (i) => (i === 0 ? 0 : 2),

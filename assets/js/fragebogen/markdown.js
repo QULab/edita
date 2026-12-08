@@ -67,7 +67,7 @@ export function markdownLesen(md) {
 
         if (zeile === "") { absatzAbschliessen(); return; }
 
-        if ((m = zeile.match(/^Hinweis:s*(.*)$/i))) {
+        if ((m = zeile.match(/^Hinweis:\s*(.*)$/i))) {
             absatzAbschliessen();
             if (!hinweisOffen) hinweis = [];    // neue Gruppe ersetzt die alte
             hinweis.push(m[1].trim());
