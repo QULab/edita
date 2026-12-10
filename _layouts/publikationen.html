@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+{% include head.html css="publikationen" %}
+
+<body>
+
+{% include header.html %}
+
+
+<!-- SEITENTITEL -->
+
+<section class="page-header">
+    <div class="site-container">
+        <h1>{{ page.title }}</h1>
+    </div>
+</section>
+
+
+<!-- PUBLIKATIONEN (Liste steht im Kopf von pages/publikationen.md) -->
+
+<main class="page-content publikationen-content">
+    <div class="site-container">
+
+        {{ content }}
+
+        {% if page.publikationen.size > 0 %}
+
+        <ul class="pub-list">
+            {% for pub in page.publikationen %}
+            <li class="pub">
+
+                <span class="pub-typ">{{ pub.typ }}</span>
+
+                <h2 class="pub-titel">
+                    {% if pub.link %}
+                    <a href="{{ pub.link }}" target="_blank" rel="noopener noreferrer">{{ pub.titel }}</a>
+                    {% else %}
+                    {{ pub.titel }}
+                    {% endif %}
+                </h2>
+
+                <p class="pub-autoren">{{ pub.autoren }}</p>
+
+                {% if pub.wo %}
+                <p class="pub-wo">{{ pub.wo }}</p>
+                {% endif %}
+
+            </li>
+            {% endfor %}
+        </ul>
+
+        {% else %}
+
+        <p class="pub-leer">Noch keine Publikationen veröffentlicht.</p>
+
+        {% endif %}
+
+    </div>
+</main>
+
+
+{% include footer.html %}
+
+</body>
+</html>

@@ -1,7 +1,7 @@
 ---
-layout: kurzdarstellung
-title: Kurzdarstellung
-permalink: /kurzdarstellung/
+layout: projekt
+title: Projekt
+permalink: /projekt/
 
 # Einstieg oben: Text links, Bild rechts
 intro_text: >

@@ -1,12 +1,12 @@
 /* =========================================================
-   KURZDARSTELLUNG (kurzdarstellung.html)
+   PROJEKT (projekt.html)
    ---------------------------------------------------------
    Wird zusätzlich zu style.css geladen.
    Seitenkopf, Textbreite und Überschriften kommen aus
    style.css (Abschnitt 5). Hier nur, was nur für diese
    Seite gilt.
 
-   Alle Regeln mit .kurzdarstellung-content beginnen, dann wirken
+   Alle Regeln mit .projekt-content beginnen, dann wirken
    sie garantiert nur auf dieser Seite.
    ========================================================= */
 
@@ -16,7 +16,7 @@
    ========================================================= */
 
 /* Der Einstieg darf breiter sein als der Lesetext darunter */
-.kurzdarstellung-content .site-container > .intro {
+.projekt-content .site-container > .intro {
     max-width: none;
 }
 

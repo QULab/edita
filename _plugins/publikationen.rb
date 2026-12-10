@@ -1,5 +1,5 @@
-# Liest alle Dateien aus assets/ergebnisse/ ein und stellt sie der
-# Seite "Ergebnisse" als site.data["ergebnisse"] zur Verfügung.
+# Liest alle Dateien aus assets/publikationen/ ein und stellt sie der
+# Seite "Publikationen" als site.data["publikationen"] zur Verfügung.
 #
 # Dateiname:  JJJJ-MM-TT-Name-der-Datei.pdf
 #   -> Datum:  aus dem Dateinamen (TT.MM.JJJJ)
@@ -11,8 +11,8 @@
 # Auf GitHub ist das aber das Datum des Builds, deshalb Datum in den
 # Dateinamen schreiben.
 
-module Ergebnisse
-  ORDNER = "assets/ergebnisse".freeze
+module Publikationen
+  ORDNER = "assets/publikationen".freeze
   DATUM_IM_NAMEN = /\A(\d{4})-(\d{2})-(\d{2})-(.+)\z/
 
   class Generator < Jekyll::Generator
@@ -24,8 +24,8 @@ module Ergebnisse
         f.relative_path.sub(%r{\A/}, "").start_with?("#{ORDNER}/")
       end
 
-      # Neueste zuerst; bei gleichem Datum alphabetisch (Ergebnis 1, 2, 3 …)
-      site.data["ergebnisse"] = dateien.map { |f| eintrag(f) }
+      # Neueste zuerst; bei gleichem Datum alphabetisch (Eintrag 1, 2, 3 …)
+      site.data["publikationen"] = dateien.map { |f| eintrag(f) }
                                        .sort_by { |e| [-e["date"].to_i, e["name"]] }
     end
 

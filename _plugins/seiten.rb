@@ -1,9 +1,9 @@
-# Blättern (Seiten 1, 2, 3 …) für "Aktuelles" und "Ergebnisse"
+# Blättern (Seiten 1, 2, 3 …) für "Aktuelles" und "Publikationen"
 #
 # Eine Seite bekommt das Blättern über ihre Front Matter, z. B.:
 #
 #   seiten:
-#     quelle: aktuelles     # oder: ergebnisse
+#     quelle: aktuelles     # oder: publikationen
 #     pro_seite: 5
 #
 # Seite 1 bleibt unter der normalen Adresse (/aktuelles/),
@@ -13,7 +13,7 @@
 module Seiten
   class Generator < Jekyll::Generator
     safe true
-    priority :lowest   # erst nachdem Aktuelles/Ergebnisse eingelesen sind
+    priority :lowest   # erst nachdem Aktuelles/Publikationen eingelesen sind
 
     def generate(site)
       site.pages.dup.each do |seite|
@@ -48,8 +48,8 @@ module Seiten
       case name
       when "aktuelles"
         site.collections["aktuelles"].docs.sort_by { |d| d.data["date"] }.reverse
-      when "ergebnisse"
-        site.data["ergebnisse"] || []
+      when "publikationen"
+        site.data["publikationen"] || []
       else
         Jekyll.logger.warn "Seiten:", "Unbekannte Quelle '#{name}'"
         []

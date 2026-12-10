@@ -16,10 +16,10 @@
                     Home
                 </a>
 
-                <a href="{{ '/kurzdarstellung/' | relative_url }}"
-                   data-label="Kurzdarstellung"
-                   class="{% if page.url == '/kurzdarstellung/' %}active{% endif %}">
-                    Kurzdarstellung
+                <a href="{{ '/projekt/' | relative_url }}"
+                   data-label="Projekt"
+                   class="{% if page.url == '/projekt/' %}active{% endif %}">
+                    Projekt
                 </a>
 
                 <a href="{{ '/aktuelles/' | relative_url }}"
@@ -34,15 +34,11 @@
                     Team
                 </a>
 
-                {% comment %}
-                ERGEBNISSE vorübergehend versteckt. Zum Einblenden diese
-                Zeile und die Zeile "endcomment" unten entfernen.
-                <a href="{{ '/ergebnisse/' | relative_url }}"
-                   data-label="Ergebnisse"
-                   class="{% if page.url contains '/ergebnisse/' %}active{% endif %}">
-                    Ergebnisse
+                <a href="{{ '/publikationen/' | relative_url }}"
+                   data-label="Publikationen"
+                   class="{% if page.url contains '/publikationen/' %}active{% endif %}">
+                    Publikationen
                 </a>
-                {% endcomment %}
 
                 <a href="{{ '/fragebogen/' | relative_url }}"
                    data-label="Fragebogen"

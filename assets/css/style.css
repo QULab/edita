@@ -9,8 +9,8 @@
    6. Footer
 
    Jede Seite hat zusätzlich ihr eigenes Stylesheet:
-   frontpage.css, aktuelles.css, kurzdarstellung.css,
-   ergebnisse.css, beitrag.css, fragebogen.css
+   frontpage.css, aktuelles.css, projekt.css,
+   publikationen.css, beitrag.css, fragebogen.css
 
    Breakpoints: 900px (Tablet), 700px / 600px (Handy)
    ========================================================= */
@@ -51,10 +51,9 @@ body {
     padding: 0;
 }
 
-/* Schlichte Systemschrift (San Francisco auf Mac, Segoe UI auf Windows) */
+/* Arial überall (Helvetica als Ersatz, falls Arial fehlt, z. B. auf Mac/Linux) */
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                 "Helvetica Neue", Arial, sans-serif;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     color: var(--color-text);
     -webkit-font-smoothing: antialiased;
 }
@@ -244,7 +243,7 @@ body {
 
 /* =========================================================
    5. SEITENKOPF + INHALT (UNTERSEITEN)
-   Grundgerüst für Aktuelles, Kurzdarstellung, Team
+   Grundgerüst für Aktuelles, Projekt, Team
    ========================================================= */
 
 /* Titel der Seite: schlicht, mit feiner Linie darunter */
@@ -259,7 +258,7 @@ body {
 
     color: var(--color-primary);
     font-size: 34px;
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.2;
 }
 
@@ -275,11 +274,16 @@ body {
     max-width: 760px;
 }
 
+/* Einfache Textseiten (default.html, z. B. Impressum): Text bis zum Rand der Linie unter dem Titel */
+.page-content-voll .site-container > * {
+    max-width: none;
+}
+
 .page-content h2,
 .page-content h3 {
     margin: 40px 0 16px;
     color: var(--color-primary);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.3;
 }
 
@@ -317,7 +321,7 @@ body {
 
 
 /* =========================================================
-   BLÄTTERN (Aktuelles, Ergebnisse)
+   BLÄTTERN (Aktuelles, Publikationen)
    ← Neuere Einträge   1 2 3   Ältere Einträge →
    ========================================================= */
 
