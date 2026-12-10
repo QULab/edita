@@ -12,7 +12,7 @@ Munscheidstr. 14 \
 45886 Gelsenkirchen \
 evans-borchers@iat.eu
 
-Für diese Website gelten die Datenschutzbestimmungen der Hochschule für angewandte Wissenschaften München.
+Für diese Website gelten die [Datenschutzbestimmungen des Instituts Arbeit und Technik (IAT)](https://www.iat.eu/datenschutz.html).
 
 Alle genannten Marken gehören ihren jeweiligen Eigentümern.
 
