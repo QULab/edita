@@ -121,34 +121,39 @@ Hinweis: **„kann ich nicht beurteilen“** = Die Aussage könnte zutreffen, ab
 ---
 
 ## Wie wirkt sich NAME auf die Versorgung der Menschen aus, die Sie pflegen?
-25. NAME unterstützt mich dabei, auf pflegerelevante Informationen zuzugreifen. Beispiele sind Pflegeplanung, Vitalwerte, Übergabeinformationen.
+25. NAME unterstützt mich dabei, auf pflegerelevante Informationen zuzugreifen (z. B. Pflegeplanung, Vitalwerte, Übergabeinformationen).
 26. NAME unterstützt mich dabei, die Fähigkeiten und Stärken (Ressourcen) versorgter Personen zu erkennen.
-27. NAME unterstützt mich dabei, pflegerelevante Risiken frühzeitig zu erkennen.
-28. NAME unterstützt mich dabei, pflegerische Maßnahmen an die individuellen Bedürfnisse versorgter Personen anzupassen.
-29. NAME unterstützt mich dabei, notwendige pflegerische Maßnahmen vollständig durchzuführen.
-30. NAME unterstützt mich dabei, pflegerische Maßnahmen rechtzeitig durchzuführen.
-31. NAME unterstützt mich dabei, die Wirksamkeit pflegerischer Maßnahmen zu beurteilen.
-32. NAME unterstützt mich dabei, pflegerelevante Informationen mit anderen Berufsgruppen auszutauschen. Beispiele sind Ärzt:innen, Therapeut:innen, soziale Betreuung, Hauswirtschaft.
-33. NAME unterstützt mich dabei, versorgten Personen Informationen zu ihrer Pflege verständlich zu erklären.
-34. NAME unterstützt mich dabei, auf seelische und soziale Bedürfnisse versorgter Personen einzugehen. Beispiele sind Zuwendung, Gespräche, Kontakte.
-35. NAME unterstützt mich dabei, mich auf die versorgte Person zu konzentrieren.
-36. NAME unterstützt mich dabei, versorgte Personen an Entscheidungen über ihre Versorgung zu beteiligen.
-37. NAME unterstützt mich dabei, die Selbstbestimmung versorgter Personen zu fördern.
-38. Durch NAME wird die Privatsphäre versorgter Personen gestört. Beispiele sind Ruhe, Rückzug, Intimsphäre.
-39. NAME unterstützt mich dabei, für die Sicherheit der versorgten Personen zu sorgen.
-40. Insgesamt trägt NAME zu einer guten Qualität der pflegerischen Versorgung bei.
+27. NAME unterstützt mich dabei, Pflegehandlungen und Beobachtungen nachvollziehbar zu dokumentieren.
+28. NAME unterstützt mich dabei, pflegerelevante Risiken frühzeitig zu erkennen.
+29. NAME unterstützt mich dabei, pflegerische Maßnahmen an die individuellen Bedürfnisse versorgter Personen anzupassen.
+30. NAME unterstützt mich bei der Pflegeplanung.
+31. NAME unterstützt mich dabei, notwendige pflegerische Maßnahmen vollständig durchzuführen.
+32. NAME unterstützt mich dabei, pflegerische Maßnahmen rechtzeitig durchzuführen.
+33. NAME unterstützt mich dabei, die Wirksamkeit pflegerischer Maßnahmen zu beurteilen.
+34. NAME unterstützt mich dabei, bei kritischen Veränderungen rechtzeitig geeignete Maßnahmen einzuleiten (z. B. Sturz, Fieber, plötzliche Verschlechterung).
+35. NAME unterstützt mich dabei, pflegerelevante Informationen mit anderen Berufsgruppen auszutauschen (z. B. Ärzt:innen, Therapeut:innen, soziale Betreuung, Hauswirtschaft).
+36. NAME unterstützt mich dabei, versorgten Personen Informationen zu ihrer Pflege verständlich zu erklären.
+37. NAME unterstützt mich dabei, auf seelische und soziale Bedürfnisse versorgter Personen einzugehen (z. B. Zuwendung, Gespräche, Kontakte).
+38. NAME erleichtert mir die Durchführung pflegerischer Maßnahmen (z. B. Umlagern, Transfer, Mobilisation).
+39. NAME unterstützt mich dabei, mich auf die versorgte Person zu konzentrieren.
+40. NAME unterstützt mich dabei, versorgte Personen an Entscheidungen über ihre Versorgung zu beteiligen.
+41. NAME unterstützt mich dabei, die Selbstbestimmung versorgter Personen zu fördern.
+42. NAME unterstützt mich dabei, Angehörige über die Pflege zu informieren.
+43. Durch NAME wird die Privatsphäre versorgter Personen gestört (z. B. Ruhe, Rückzug, Intimsphäre).
+44. NAME unterstützt mich dabei, für die Sicherheit der versorgten Personen zu sorgen.
+45. Insgesamt trägt NAME zu einer guten Qualität der pflegerischen Versorgung bei.
 
 ---
 
 ## Wie erleben Sie NAME selbst?
-41. NAME kann ich leicht erlernen.
-42. NAME ist für mich einfach zu benutzen.
-43. Mit NAME kann ich meine Aufgaben effizient erledigen.
-44. Ich kann mich auf die Genauigkeit von NAME verlassen.
-45. Ich verliere zu viel Zeit durch technische Fehlfunktionen von NAME.
-46. Ich nutze NAME gerne.
-47. Insgesamt bin ich mit NAME zufrieden.
-48. Ich würde den Einsatz von NAME in der pflegerischen Versorgung weiterempfehlen.
+46. NAME kann ich leicht erlernen.
+47. NAME ist für mich einfach zu benutzen.
+48. Mit NAME kann ich meine Aufgaben effizient erledigen.
+49. Ich kann mich auf die Genauigkeit von NAME verlassen.
+50. Ich verliere zu viel Zeit durch technische Fehlfunktionen von NAME.
+51. Ich nutze NAME gerne.
+52. Insgesamt bin ich mit NAME zufrieden.
+53. Ich würde den Einsatz von NAME in der pflegerischen Versorgung weiterempfehlen.
 
 ---
 
