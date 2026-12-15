@@ -30,7 +30,7 @@ partner:
         titel: Direktorin des Forschungsschwerpunktes
       - name: Laura Schröer
         titel: Wissenschaftlerin
-      - name: Tobias Theil
+      - name: Johannes Laser
         titel: Wissenschaftler
 
   - name: Technische Universität Berlin
@@ -67,4 +67,8 @@ partner:
         titel: Titel
       - name: Shivansh Singhal
         titel: Studentische Mitarbeiter
+
+  - name: Ehemalige Projektmitglieder
+    personen:
+      - name : Tobias Theil
 ---
