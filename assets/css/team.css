@@ -114,6 +114,7 @@
     margin: 0 auto 10px;
     object-fit: cover;
     border-radius: 50%;             /* rund */
+    filter: grayscale(100%);        /* alle Fotos schwarz-weiß (Dateien bleiben farbig) */
 }
 
 .person-name {
