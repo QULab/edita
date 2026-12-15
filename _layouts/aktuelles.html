@@ -32,7 +32,8 @@
                     {% if beitrag.image %}
                     <img src="{{ beitrag.image | relative_url }}" alt="">
                     {% else %}
-                    <span class="news-image-placeholder">Bild folgt</span>
+                    <!-- noch kein Bild im Ordner: Platzhalterbild (assets/images/aktuelles_platzhalter.svg) -->
+                    <img src="{{ '/assets/images/aktuelles_platzhalter.svg' | relative_url }}" alt="">
                     {% endif %}
                 </a>
 
