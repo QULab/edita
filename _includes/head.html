@@ -2,7 +2,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ page.title }} | EditA</title>
+    <!-- Metadaten für Suchmaschinen und für die Vorschau beim Teilen (LinkedIn, WhatsApp, Mail).
+         Beschreibung: Feld "description" der Seite, bei Beiträgen der "teaser", sonst die der ganzen Website (_config.yml).
+         Die Adresse (url + baseurl) steht in _config.yml und muss nur dort geändert werden, wenn die Domain wechselt. -->
+    {% assign meta_titel = page.title | append: " | EditA" %}
+    {% if page.url == "/" %}{% assign meta_titel = "EditA | Evaluation digitaler Anwendungen in der Pflege" %}{% endif %}
+    {% assign meta_text = page.description | default: page.teaser | default: site.description | strip_newlines | strip %}
+    {% assign meta_bild = page.image | default: "/assets/images/frontpage.jpg" %}
+
+    <title>{{ meta_titel }}</title>
+    <meta name="description" content="{{ meta_text | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+    <meta property="og:site_name" content="EditA">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:type" content="{% if page.collection == 'aktuelles' %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ meta_titel | escape }}">
+    <meta property="og:description" content="{{ meta_text | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ meta_bild | absolute_url }}">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Symbol im Browser-Tab (ohne diese Zeile sucht der Browser /favicon.ico) -->
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/logos/logo.svg' | relative_url }}">

@@ -1,6 +1,7 @@
 ---
 layout: aktuelles
 title: Aktuelles
+description: "Neuigkeiten aus dem Projekt EditA: Treffen, Veranstaltungen und Beiträge."
 permalink: /aktuelles/
 
 # Blättern: so viele Einträge pro Seite, danach kommt Seite 2, 3 …

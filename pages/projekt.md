@@ -1,6 +1,7 @@
 ---
 layout: projekt
 title: Projekt
+description: "Ziele, Vorgehen und Projektphasen von EditA: ein Erhebungsinstrument zur Wirkungsmessung digitaler Anwendungen in der ambulanten und stationären Langzeitpflege."
 permalink: /projekt/
 
 # Einstieg oben: Text links, Bild rechts

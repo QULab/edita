@@ -1,6 +1,7 @@
 ---
 layout: publikationen
 title: Publikationen
+description: "Veröffentlichungen aus dem Projekt EditA: Fachzeitschriften, Konferenzen und Kurzpublikationen."
 permalink: /publikationen/
 
 # Die Publikationen, Reihenfolge wie hier (neueste oben).

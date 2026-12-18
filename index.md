@@ -1,6 +1,7 @@
 ---
 layout: frontpage
 title: Kurzdarstellung
+description: "EditA entwickelt ein Erhebungsinstrument, mit dem sich der Nutzen digitaler Anwendungen in der Pflege bewerten lässt: Versorgungsqualität, Arbeitsqualität und Usability."
 
 hero_image: /assets/images/frontpage.jpg
 hero_label: ÜBER UNS

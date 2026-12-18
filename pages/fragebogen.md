@@ -1,6 +1,7 @@
 ---
 layout: fragebogen
 title: Fragebogen
+description: "Fragebogen zur Bewertung digitaler Anwendungen in der Pflege: Namen der Technologie eingeben und als PDF herunterladen."
 permalink: /fragebogen/
 
 # Inhalt des Fragebogens (Markdown). Überall, wo "platzhalter" steht,

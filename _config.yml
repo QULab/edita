@@ -1,5 +1,5 @@
-title: Meine Webseite
-description: Meine erste Jerkyll Webseite
+title: EditA
+description: "EditA: Evaluation von digitalen Anwendungen zur Sicherstellung der Versorgungs- und Arbeitsqualität in der Pflege"
 url: "https://qulab.github.io"
 baseurl: "/edita"
 # Beiträge für "Aktuelles": ein Ordner pro Beitrag in _aktuelles/ (beitrag.md + Bild)

@@ -1,6 +1,7 @@
 ---
 layout: team
 title: Team
+description: "Das Team von EditA am Institut Arbeit und Technik, der TU Berlin und der Frankfurt University of Applied Sciences."
 permalink: /team/
 
 # Die Institute, Reihenfolge wie hier.

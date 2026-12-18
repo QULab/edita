@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Impressum & Datenschutz
+description: "Impressum und Datenschutzhinweise der Website des Projekts EditA."
 permalink: /impressum/
 ---
 
